@@ -1,0 +1,49 @@
+{
+  "name": "cf-kumo-design",
+  "version": "1.0.0",
+  "description": "The authoritative Kumo design system for modern Cloudflare product pages (cloudflare.com/products/*). Kumo-only: white canvas, #FF5E1F accent, #262626 text, OKLCH + light-dark(). Agent-ready (llms.txt, SKILL.md, MCP).",
+  "private": true,
+  "type": "module",
+  "author": "Tim Seiffert",
+  "license": "MIT",
+  "homepage": "https://github.com/cougz/cf-kumo-design",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/cougz/cf-kumo-design.git"
+  },
+  "keywords": [
+    "cloudflare",
+    "kumo",
+    "design-system",
+    "product-pages",
+    "oklch",
+    "light-dark",
+    "tailwind",
+    "react",
+    "astro",
+    "llms-txt",
+    "mcp",
+    "agent-ready"
+  ],
+  "engines": {
+    "node": ">=20.0.0"
+  },
+  "scripts": {
+    "build": "tsx scripts/build.ts",
+    "check": "node scripts/check-kumo.mjs",
+    "dev": "npm run build && wrangler dev",
+    "deploy": "npm run check && npm run build && wrangler deploy",
+    "format": "prettier --write .",
+    "format:check": "prettier --check ."
+  },
+  "dependencies": {
+    "hono": "^4.6.14"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^4.20241205.0",
+    "prettier": "^3.4.2",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2",
+    "wrangler": "^4.86.0"
+  }
+}

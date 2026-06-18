@@ -1,0 +1,14 @@
+name = "cf-kumo-design"
+main = "src/index.ts"
+compatibility_date = "2025-01-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Static assets (built into ./public by `npm run build`).
+# The Worker (src/index.ts) handles /api/md/:page, /mcp, /llms.txt, then
+# falls through to the assets binding for everything else.
+[assets]
+directory = "./public"
+binding = "ASSETS"
+
+[observability]
+enabled = true

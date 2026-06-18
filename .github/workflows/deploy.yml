@@ -1,0 +1,53 @@
+name: CI / Deploy
+
+# Primary deploy path is **Cloudflare Workers Builds** (connected to this GitHub repo):
+# it runs `npm run build` then `npx wrangler deploy` on every push to main.
+#
+# This workflow:
+#   - build: validates the build on every push/PR (always runs, no secrets needed).
+#   - deploy: optional GitHub-Actions deploy, only if a CLOUDFLARE_API_TOKEN secret
+#             exists. Otherwise it no-ops so Workers Builds owns deployment.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - name: Verify Kumo-only (no cream tokens in shippable code)
+        run: npm run check
+      - run: npm run build
+
+  deploy:
+    needs: build
+    if: github.ref == 'refs/heads/main' && github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: Deploy to Cloudflare Workers (optional — Workers Builds is primary)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "No CLOUDFLARE_API_TOKEN secret set — skipping GitHub Actions deploy."
+            echo "Cloudflare Workers Builds will deploy this push automatically."
+            exit 0
+          fi
+          npx wrangler deploy
