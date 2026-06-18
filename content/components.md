@@ -4,13 +4,13 @@
 >
 > All snippets assume the [Kumo token block](./tokens.md) is in scope (`--accent`, `--canvas`, `--text`, `--text-muted`, `--line`, `--elevated`, `--recessed`, `--radius-card`, `--radius-pill`, `--font-sans`, `--font-mono`).
 >
-> **Do NOT** introduce cream (`#FF4801`, `#FFFBF5`, `#521000`). There are no legacy variants here — Kumo is the default and only option.
+> **Do NOT** introduce cream (`#FF4801`, `#FFFBF5`, `#521000`). There are no legacy variants here - Kumo is the default and only option.
 
 Naming convention: vanilla classes are prefixed `k-` (Kumo). React components are PascalCase. Each component lists a **`KUMO-*` id** so agents and the MCP server can address it.
 
 ---
 
-## KUMO-BTN — Buttons (pill)
+## KUMO-BTN - Buttons (pill)
 
 Primary = solid orange. Ghost = transparent with a hairline. Pill radius, weight 500.
 
@@ -47,7 +47,7 @@ export function Button({ variant = 'primary', size = 'md', className = '', ...pr
 
 ---
 
-## KUMO-HERO — Product hero
+## KUMO-HERO - Product hero
 
 Mono eyebrow → 56px headline → muted lead → two pill CTAs. One `h1` per page.
 
@@ -56,7 +56,7 @@ Mono eyebrow → 56px headline → muted lead → two pill CTAs. One `h1` per pa
 <section class="k-hero"><div class="k-container">
   <div class="k-eyebrow">// AI · {Product}</div>
   <h1 class="k-h1">{Outcome-focused headline}</h1>
-  <p class="k-lead">{One sentence of value, plus 2–3 concrete specifics.}</p>
+  <p class="k-lead">{One sentence of value, plus 2-3 concrete specifics.}</p>
   <div class="k-cta-row">
     <a class="k-btn k-btn--primary" href="#">Get started</a>
     <a class="k-btn k-btn--ghost" href="#">Read the docs</a>
@@ -97,7 +97,7 @@ export function Hero({ eyebrow, title, lead }: { eyebrow: string; title: string;
 
 ---
 
-## KUMO-SECTION — Section head + 3 benefit cards
+## KUMO-SECTION - Section head + 3 benefit cards
 
 Mono eyebrow → 40px lead → 3 elevated cards with hairline borders.
 
@@ -151,7 +151,7 @@ export function BenefitSection({ tagline, lead, items }:{
 
 ---
 
-## KUMO-CODE-TABS — Tabbed code block
+## KUMO-CODE-TABS - Tabbed code block
 
 Light section, **dark code panels** (`#1A1A1A` bg, `#F0E3DE` text). Active tab is the dark chip.
 
@@ -220,7 +220,7 @@ export function CodeTabs({ tabs }: { tabs: { label: string; code: string }[] }) 
 
 ---
 
-## KUMO-DIAGRAM — How-it-works flow
+## KUMO-DIAGRAM - How-it-works flow
 
 Recessed container, pill data-nodes, dark service-nodes, subtle arrows. For interactive architecture use ReactFlow (see [patterns.md](./patterns.md)).
 
@@ -246,7 +246,7 @@ Recessed container, pill data-nodes, dark service-nodes, subtle arrows. For inte
 
 ---
 
-## KUMO-PRICING — Pricing table
+## KUMO-PRICING - Pricing table
 
 Single elevated card, hairline row dividers, muted header. See [patterns.md](./patterns.md) for the dashed-border tier variant.
 
@@ -256,7 +256,7 @@ Single elevated card, hairline row dividers, muted header. See [patterns.md](./p
   <thead><tr><th></th><th>Free</th><th>Paid</th></tr></thead>
   <tbody>
     <tr><th>Included</th><td>1,000 / month</td><td>3,000 / month</td></tr>
-    <tr><th>Additional</th><td>—</td><td>$5.00 per 1,000</td></tr>
+    <tr><th>Additional</th><td>-</td><td>$5.00 per 1,000</td></tr>
   </tbody>
 </table>
 <style>
@@ -272,7 +272,7 @@ Single elevated card, hairline row dividers, muted header. See [patterns.md](./p
 
 ---
 
-## KUMO-RELATED — Related products (4-card grid)
+## KUMO-RELATED - Related products (4-card grid)
 
 Compact link cards. Collapses to 2 columns on small screens.
 
@@ -296,7 +296,7 @@ Compact link cards. Collapses to 2 columns on small screens.
 
 ---
 
-## KUMO-CTA — Closing call-to-action
+## KUMO-CTA - Closing call-to-action
 
 Full-bleed orange band, white text, rounded corners. This is the one place `--accent` fills a large surface.
 
@@ -326,7 +326,7 @@ Full-bleed orange band, white text, rounded corners. This is the one place `--ac
 
 ---
 
-## KUMO-NAV — Product page header
+## KUMO-NAV - Product page header
 
 Sticky, transparent-on-canvas, hairline bottom border.
 
@@ -357,7 +357,7 @@ Sticky, transparent-on-canvas, hairline bottom border.
 
 ---
 
-## KUMO-FOOTER — Footer
+## KUMO-FOOTER - Footer
 
 Recessed surface, multi-column link groups, legal row.
 
@@ -387,7 +387,7 @@ Recessed surface, multi-column link groups, legal row.
 
 ---
 
-## KUMO-CARD — Generic surface card
+## KUMO-CARD - Generic surface card
 
 The base surface used everywhere. Elevated bg, hairline border, 16px radius.
 
@@ -405,7 +405,7 @@ The base surface used everywhere. Elevated bg, hairline border, 16px radius.
 
 ---
 
-## KUMO-TAG — Category tag / pill
+## KUMO-TAG - Category tag / pill
 
 Tiny mono pill tinted by product category color.
 

@@ -2,7 +2,7 @@
 
 > **This is the CURRENT Cloudflare design system** used on every `cloudflare.com/products/*` page (June 2026). It is **white-canvas**, OKLCH-based, and uses CSS `light-dark()` for automatic theming.
 >
-> **Do NOT use the legacy "cream" tokens** (`#FF4801`, `#FFFBF5`, `#521000`). Those belong to the retired microsite system. If you see them in generated output, it is wrong — replace them with the values on this page.
+> **Do NOT use the legacy "cream" tokens** (`#FF4801`, `#FFFBF5`, `#521000`). Those belong to the retired microsite system. If you see them in generated output, it is wrong - replace them with the values on this page.
 
 `kumo-tokens@2026.06` · verified from live computed styles on `www.cloudflare.com/products/{agents, workers-ai, ai-gateway, ai-search}`.
 
@@ -17,8 +17,8 @@
 | **Accent** | `#FF5E1F` (hover `#FF7038`) | ~~`#FF4801`~~ |
 | **AI category** | `#00BD7D` | ~~`#19E306`~~ |
 | **Dark mode** | `light-dark()` automatic | ~~manual `.dark` toggle~~ |
-| **Sans font** | FT Kunst Grotesk | — |
-| **Mono font** | Apercu Mono Pro | — |
+| **Sans font** | FT Kunst Grotesk | - |
+| **Mono font** | Apercu Mono Pro | - |
 
 If you only remember three colors: **white canvas, `#FF5E1F` orange accent, `#262626` near-black text.**
 
@@ -26,7 +26,7 @@ If you only remember three colors: **white canvas, `#FF5E1F` orange accent, `#26
 
 ## 1. Color tokens (OKLCH-first, hex fallback)
 
-Kumo authors colors in **OKLCH** with hex fallbacks for older engines. The canonical way to ship these is a single `light-dark()` block — no `.dark` class, no JS toggle.
+Kumo authors colors in **OKLCH** with hex fallbacks for older engines. The canonical way to ship these is a single `light-dark()` block - no `.dark` class, no JS toggle.
 
 ### Drop-in token block (recommended)
 
@@ -137,7 +137,7 @@ Kumo does **not** ship a `.dark` class or a theme-toggle script. Instead:
 body  { background: var(--canvas); color: var(--text); }
 ```
 
-**Optional user override** (only if you must offer an in-page switch) — set `color-scheme` on the root, never re-define every token:
+**Optional user override** (only if you must offer an in-page switch) - set `color-scheme` on the root, never re-define every token:
 
 ```css
 :root[data-theme="light"] { color-scheme: light; }
@@ -145,11 +145,11 @@ body  { background: var(--canvas); color: var(--text); }
 ```
 
 ```js
-// the ENTIRE theme toggle — no token re-assignment needed
+// the ENTIRE theme toggle - no token re-assignment needed
 document.documentElement.dataset.theme = wantDark ? 'dark' : 'light';
 ```
 
-> ❌ Anti-pattern (legacy): `:root.dark { --canvas:#0F0F0F; ... }` toggled by JS. Don't reach for this in Kumo — `light-dark()` already did the work.
+> ❌ Anti-pattern (legacy): `:root.dark { --canvas:#0F0F0F; ... }` toggled by JS. Don't reach for this in Kumo - `light-dark()` already did the work.
 
 ---
 
@@ -161,19 +161,19 @@ document.documentElement.dataset.theme = wantDark ? 'dark' : 'light';
 | Mono | **Apercu Mono Pro** → `ui-monospace` fallback |
 | Weights | **400 and 500 only** (no 600/700) |
 | Tracking | `letter-spacing: -0.025em` on display text |
-| Line-height | `1` for headings, `1.5–1.55` for body |
+| Line-height | `1` for headings, `1.5-1.55` for body |
 
-> Both faces are **licensed** — do not bundle the `.woff2`. Self-host with a valid licence or fall back to `system-ui` / `ui-monospace`. The fallback still reads as Kumo because the scale, weight, and tracking carry the look.
+> Both faces are **licensed** - do not bundle the `.woff2`. Self-host with a valid licence or fall back to `system-ui` / `ui-monospace`. The fallback still reads as Kumo because the scale, weight, and tracking carry the look.
 
 ### Type scale
 
 | Tag | Mobile | Desktop (≥768px) | Weight | Tracking | Usage |
 |---|---|---|---|---|---|
 | `h1` | 40px | 56px | 500 | -0.025em | Hero / CTA headline (one per page) |
-| `h2` | 32px | 40–56px | 500 | -0.025em | Section lead |
-| `h3` | 28px | 32–48px | 500 | -0.025em | Sub-section / code section title |
-| `h4`–`h6` | 18–20px | 18–20px | 500 | 0 | Card & step titles |
-| body | 14–15px | 14–15px | 400/500 | -0.01em | Paragraphs |
+| `h2` | 32px | 40-56px | 500 | -0.025em | Section lead |
+| `h3` | 28px | 32-48px | 500 | -0.025em | Sub-section / code section title |
+| `h4`-`h6` | 18-20px | 18-20px | 500 | 0 | Card & step titles |
+| body | 14-15px | 14-15px | 400/500 | -0.01em | Paragraphs |
 | eyebrow | 13px | 13px | 500 mono | 0 | `// AI · Product` kicker |
 
 ```css
@@ -234,7 +234,7 @@ main { display: flex; flex-direction: column; gap: 48px; }
 --radius-pill: 9999px; /* buttons, tags, value-pills */
 ```
 
-- **Borders are hairlines:** `1px solid var(--line)` — never heavy. `--line` is a low-alpha black in light mode, low-alpha warm-white in dark.
+- **Borders are hairlines:** `1px solid var(--line)` - never heavy. `--line` is a low-alpha black in light mode, low-alpha warm-white in dark.
 - **Shadows are barely-there** and double-stacked. Kumo leans on borders + surface elevation, not drop shadows.
 
 ```css

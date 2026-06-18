@@ -57,8 +57,8 @@ This skill ships the essentials. For full components, patterns, and templates:
   Markdown copies only the active tab).
 - `llms.txt` / `llms-full.txt` at the site root.
 - MCP server at `/mcp`: `get_kumo_tokens`, `get_kumo_component(name)`, `get_kumo_template(type)`.
-- Repos: github.com/cougz/cf-kumo-design · gitlab.cfdata.org/tim.seiffert/cf-kumo-design
+- Repo: github.com/cougz/cf-kumo-design
 
 ## Self-check before returning
-Search your output for `FF4801|FFFBF5|521000|19E306` — must be ZERO matches.
+Search your output for `FF4801|FFFBF5|521000|19E306` - must be ZERO matches.
 Canvas `#FFFFFF`, text `#262626`, accent `#FF5E1F`, theming via `light-dark()`.

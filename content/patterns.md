@@ -1,6 +1,6 @@
 # Kumo Page Patterns
 
-> Page-level composition for `cloudflare.com/products/*`. These patterns wire the [components](./components.md) together using the [tokens](./tokens.md). **Kumo-only** — white canvas, `#FF5E1F` accent, `#262626` text. No cream.
+> Page-level composition for `cloudflare.com/products/*`. These patterns wire the [components](./components.md) together using the [tokens](./tokens.md). **Kumo-only** - white canvas, `#FF5E1F` accent, `#262626` text. No cream.
 
 ## Standard section order
 
@@ -8,18 +8,18 @@ Every product page follows this flow. Sections are stacked in a single flex `<ma
 
 ```
 <main class="gap-section flex flex-col">
-  1. Hero                 — eyebrow, one h1, lead, 2 pill CTAs
-  2. Benefits             — 3-col card strip (KUMO-SECTION)
-  3. Steps / How it works — vertical StepRow timeline OR ReactFlow diagram
-  4. Use cases            — bordered grid: left header + right cards
-  5. Architecture diagram — ReactFlow (non-interactive, fitView)
-  6. Code examples        — 2/3 tabbed code + 1/3 description (optional)
-  7. Pricing              — dashed-border tier table (optional)
-  8. Testimonial          — full-width quote (optional)
-  9. Product grid         — category columns
- 10. CTA                  — orange band (KUMO-CTA)
+  1. Hero                 - eyebrow, one h1, lead, 2 pill CTAs
+  2. Benefits             - 3-col card strip (KUMO-SECTION)
+  3. Steps / How it works - vertical StepRow timeline OR ReactFlow diagram
+  4. Use cases            - bordered grid: left header + right cards
+  5. Architecture diagram - ReactFlow (non-interactive, fitView)
+  6. Code examples        - 2/3 tabbed code + 1/3 description (optional)
+  7. Pricing              - dashed-border tier table (optional)
+  8. Testimonial          - full-width quote (optional)
+  9. Product grid         - category columns
+ 10. CTA                  - orange band (KUMO-CTA)
 </main>
-<footer> — multi-column links + legal (KUMO-FOOTER)
+<footer> - multi-column links + legal (KUMO-FOOTER)
 ```
 
 ```css
@@ -34,13 +34,13 @@ main.gap-section{display:flex;flex-direction:column;gap:48px}
 
 Eyebrow (mono) → **one** 56px `h1` → muted lead (≤60ch) → two pill CTAs (primary + ghost). Left-aligned, max-width 16ch headline. See `KUMO-HERO`.
 
-Rules: exactly one `h1` per page; headline states an **outcome**, not a feature list; lead adds 2–3 concrete specifics; never center the hero on desktop.
+Rules: exactly one `h1` per page; headline states an **outcome**, not a feature list; lead adds 2-3 concrete specifics; never center the hero on desktop.
 
 ---
 
 ## 2. Benefits grid
 
-Mono eyebrow → 40px `h2` lead → 3 elevated cards (`KUMO-SECTION`). Each card: short benefit title (`h3`, 20px) + one-sentence mechanism. Collapses to 1 column under 860px. Keep to 3 (or 6 in two rows) — never odd orphans.
+Mono eyebrow → 40px `h2` lead → 3 elevated cards (`KUMO-SECTION`). Each card: short benefit title (`h3`, 20px) + one-sentence mechanism. Collapses to 1 column under 860px. Keep to 3 (or 6 in two rows) - never odd orphans.
 
 ---
 
@@ -212,7 +212,7 @@ The 6 categories and their tokens: **Compute** `--cat-compute` · **AI** `--cat-
 
 ## 9. CTA + 10. Footer
 
-Close with the orange `KUMO-CTA` band, then `KUMO-FOOTER`. The CTA is the **only** large orange surface on the page — keep the rest white-canvas with orange used sparingly for buttons, links, and the step badges.
+Close with the orange `KUMO-CTA` band, then `KUMO-FOOTER`. The CTA is the **only** large orange surface on the page - keep the rest white-canvas with orange used sparingly for buttons, links, and the step badges.
 
 ---
 
@@ -220,9 +220,9 @@ Close with the orange `KUMO-CTA` band, then `KUMO-FOOTER`. The CTA is the **only
 
 - [ ] One `h1` (hero). Section titles are `h3`; card titles `h6`.
 - [ ] White `#FFFFFF` canvas everywhere except the single orange CTA band.
-- [ ] Sections spaced by `gap`, padded by `px-section` — no inter-section margins.
+- [ ] Sections spaced by `gap`, padded by `px-section` - no inter-section margins.
 - [ ] Buttons are pills (`9999px`), weight 500, primary orange / ghost hairline.
 - [ ] Cards: `--elevated` bg, `1px var(--line)` border, `16px` radius.
 - [ ] Code panels are dark (`#1A1A1A` / `#F0E3DE`) on the otherwise light page.
-- [ ] Theming via `light-dark()` — no `.dark` class, no toggle script.
+- [ ] Theming via `light-dark()` - no `.dark` class, no toggle script.
 - [ ] Zero cream: no `#FF4801`, `#FFFBF5`, `#521000`.

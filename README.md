@@ -3,23 +3,22 @@
 > ## 🟠 This is the **current Kumo design system** for Cloudflare product pages.
 > White canvas `#FFFFFF` · accent `#FF5E1F` · text `#262626` · OKLCH + `light-dark()`.
 >
-> **For the legacy cream aesthetic** (`#FF4801`, `#FFFBF5`, `#521000`, old `workers.cloudflare.com`
-> microsites), use the original mixed reference instead:
-> [gitlab.cfdata.org/ndalwadi/cf-workers-design](https://gitlab.cfdata.org/ndalwadi/cf-workers-design).
-> This repo is **Kumo-only by design** — there are no cream tokens here.
+> The legacy "cream" aesthetic (`#FF4801`, `#FFFBF5`, `#521000`, old `workers.cloudflare.com`
+> microsites) is **intentionally excluded**. This repo is **Kumo-only by design** - there
+> are no cream tokens here.
 
 The authoritative, agent-ready design reference for building modern
 `cloudflare.com/products/*` UIs. Single-purpose: strip the legacy/Kumo ambiguity that
 caused LLMs to drift toward retired cream tokens, and present **only** the current system.
 
-- **Repos:** [github.com/cougz/cf-kumo-design](https://github.com/cougz/cf-kumo-design) · [gitlab.cfdata.org/tim.seiffert/cf-kumo-design](https://gitlab.cfdata.org/tim.seiffert/cf-kumo-design)
+- **Repo:** [github.com/cougz/cf-kumo-design](https://github.com/cougz/cf-kumo-design)
 - **Tokens version:** `kumo-tokens@2026.06`
 
 ## Why this exists
 
-The original reference shipped **both** the legacy cream system and Kumo in one
-~5,000-line bundle, cream first. Its "Copy Markdown" dumped everything, so LLMs latched
-onto `#FF4801` and cream canvases even when asked for a *modern* Cloudflare page.
+Earlier design references shipped **both** the legacy cream system and Kumo in one
+~5,000-line bundle, cream first. A "Copy Markdown" that dumped everything meant LLMs
+latched onto `#FF4801` and cream canvases even when asked for a *modern* Cloudflare page.
 `cf-kumo-design` fixes the root cause: **Kumo-only content** + **context-aware copy**
 (one file at a time) + **agent-ready packaging** (`llms.txt`, `SKILL.md`, MCP).
 
@@ -52,12 +51,12 @@ website/          SPA shell (tabs + per-tab Copy Markdown + Prism highlighting)
 
 ## Use it with an AI agent
 
-1. **MCP** — point your IDE at the deployed `/mcp` endpoint; call `get_kumo_tokens`,
+1. **MCP** - point your IDE at the deployed `/mcp` endpoint; call `get_kumo_tokens`,
    `get_kumo_component("KUMO-HERO")`, `get_kumo_template("html")`.
-2. **`llms.txt`** — paste `https://<host>/llms.txt`; ~1 page, enough to build a component.
-3. **Skill** — install `skill/SKILL.md`; triggers on "kumo design", "cloudflare ui",
+2. **`llms.txt`** - paste `https://<host>/llms.txt`; ~1 page, enough to build a component.
+3. **Skill** - install `skill/SKILL.md`; triggers on "kumo design", "cloudflare ui",
    "cf product page".
-4. **Website** — Copy Markdown copies **only the active tab**.
+4. **Website** - Copy Markdown copies **only the active tab**.
 
 ## Develop & deploy
 
@@ -76,7 +75,7 @@ Actions alternative.
 ## Quality gates
 
 - A blind prompt "Build a Cloudflare product page using cf-kumo-design" yields white
-  canvas `#FFFFFF`, `#FF5E1F` accent, `#262626` text — **zero cream, zero `#FF4801`**.
+  canvas `#FFFFFF`, `#FF5E1F` accent, `#262626` text - **zero cream, zero `#FF4801`**.
 - `llms.txt` alone is sufficient for a capable model to produce a passable Kumo component.
 - "Copy Markdown" on the Tokens tab copies **only** `tokens.md`.
 

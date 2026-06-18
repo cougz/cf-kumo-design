@@ -6,10 +6,10 @@
  * (#FF4801 #FFFBF5 #521000 #19E306) in CSS value position.
  *
  * Cream is intentionally NAMED (to forbid it / show migrations) in prose and in
- * prompting.md / skill / llms.txt — that is correct and must NOT fail the gate.
+ * prompting.md / skill / llms.txt - that is correct and must NOT fail the gate.
  *
  * Scope:
- *   - website/index.html             (whole file — it is shipped code)
+ *   - website/index.html             (whole file - it is shipped code)
  *   - content/tokens.md, components.md, patterns.md, templates.md
  *       -> only the fenced ``` code blocks ``` (the snippets users copy)
  *

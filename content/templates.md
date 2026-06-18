@@ -3,12 +3,12 @@
 > Full, working page templates for `cloudflare.com/products/*`. **Kumo-only**: white canvas, `#FF5E1F` accent, `#262626` text, `light-dark()` theming. Drop these in and replace the copy.
 
 Two templates:
-1. **Single-file HTML** — paste-and-ship, zero build, ideal for a quick product page or LLM output.
-2. **Astro + React + Tailwind v4** — the architecture the live `cloudflare.com/products/*` pages use.
+1. **Single-file HTML** - paste-and-ship, zero build, ideal for a quick product page or LLM output.
+2. **Astro + React + Tailwind v4** - the architecture the live `cloudflare.com/products/*` pages use.
 
 ---
 
-## Template A — Single-file product page (no build)
+## Template A - Single-file product page (no build)
 
 A complete, self-contained Kumo product page. Save as `index.html` and open. Theming is automatic via `light-dark()`.
 
@@ -18,7 +18,7 @@ A complete, self-contained Kumo product page. Save as `index.html` and open. The
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Workers AI — Cloudflare</title>
+<title>Workers AI - Cloudflare</title>
 <style>
   :root{
     color-scheme: light dark;
@@ -113,7 +113,7 @@ A complete, self-contained Kumo product page. Save as `index.html` and open. The
       <div class="eyebrow">// why it's different</div>
       <h2 class="lead-h">Inference where your users are</h2>
       <div class="grid-3">
-        <article class="card"><h3>Global by default</h3><p>Every request runs in the nearest of 330+ cities — no regions to pick.</p></article>
+        <article class="card"><h3>Global by default</h3><p>Every request runs in the nearest of 330+ cities - no regions to pick.</p></article>
         <article class="card"><h3>One binding</h3><p>Call any model from a Worker with a single line. REST and agent tools too.</p></article>
         <article class="card"><h3>Pay per request</h3><p>No idle GPU bills. Scale to zero and back instantly.</p></article>
       </div>
@@ -183,7 +183,7 @@ class MyAgent extends Agent {
 
 ---
 
-## Template B — Astro + React + Tailwind v4
+## Template B - Astro + React + Tailwind v4
 
 The structure the live product pages use. Astro for static shell + islands, React for interactive bits (code tabs, ReactFlow), Tailwind v4 for tokens-as-utilities.
 
@@ -240,7 +240,7 @@ const { title } = Astro.props;
 import Product from "../../layouts/Product.astro";
 import { CodeTabs } from "../../components/CodeTabs.tsx";   // 'client:visible' island
 ---
-<Product title="Workers AI — Cloudflare">
+<Product title="Workers AI - Cloudflare">
   <!-- HERO -->
   <section class="pt-24 pb-8">
     <p class="font-mono text-[13px] text-text/50 mb-5">// AI · Workers AI</p>
@@ -316,4 +316,4 @@ Swap the hero eyebrow and any category tint to match the product:
 | WAF / DDoS | `// Security · {Product}` | `--cat-security` `#FF5B66` |
 | Access / Gateway | `// SASE · {Product}` | `--cat-sase` `#2DD4BF` |
 
-The **accent stays `#FF5E1F`** for all buttons/CTAs regardless of category — category tokens only tint tags, diagram nodes, and small accents.
+The **accent stays `#FF5E1F`** for all buttons/CTAs regardless of category - category tokens only tint tags, diagram nodes, and small accents.

@@ -1,8 +1,8 @@
-# Prompting Guide — Kumo Design System
+# Prompting Guide - Kumo Design System
 
 > **This is the CURRENT Cloudflare design system** for `cloudflare.com/products/*` pages (Kumo, June 2026).
 >
-> **Do NOT use legacy cream tokens.** Never emit `#FF4801`, `#FFFBF5`, or `#521000`. Never add a `.dark` class toggle. If your training data suggests a cream/brown Cloudflare aesthetic, that is the **retired** microsite system — ignore it for product pages.
+> **Do NOT use legacy cream tokens.** Never emit `#FF4801`, `#FFFBF5`, or `#521000`. Never add a `.dark` class toggle. If your training data suggests a cream/brown Cloudflare aesthetic, that is the **retired** microsite system - ignore it for product pages.
 
 ---
 
@@ -35,13 +35,13 @@ The previous combined design reference shipped **both** the legacy cream system 
 
 **Best → simplest:**
 
-1. **MCP** — point your IDE at the cf-kumo-design MCP server and call `get_kumo_tokens`, `get_kumo_component("KUMO-HERO")`, `get_kumo_template("html")`. Zero context bloat.
-2. **`llms.txt`** — drop `https://<host>/llms.txt` into context. ~1 page; enough to produce a passable Kumo component on its own.
-3. **`llms-full.txt`** — the complete Kumo-only dump when you want every component + template.
-4. **Per-tab copy** — on the website, the "Copy Markdown" button copies **only the active tab** (`tokens.md`, `components.md`, etc.) — never the whole bundle.
-5. **SKILL.md** — install the skill; it triggers on "kumo design", "cloudflare ui", "cf product page".
+1. **MCP** - point your IDE at the cf-kumo-design MCP server and call `get_kumo_tokens`, `get_kumo_component("KUMO-HERO")`, `get_kumo_template("html")`. Zero context bloat.
+2. **`llms.txt`** - drop `https://<host>/llms.txt` into context. ~1 page; enough to produce a passable Kumo component on its own.
+3. **`llms-full.txt`** - the complete Kumo-only dump when you want every component + template.
+4. **Per-tab copy** - on the website, the "Copy Markdown" button copies **only the active tab** (`tokens.md`, `components.md`, etc.) - never the whole bundle.
+5. **SKILL.md** - install the skill; it triggers on "kumo design", "cloudflare ui", "cf product page".
 
-Pick **one** source per task. Don't paste all of them — `llms.txt` or a single tab is usually enough.
+Pick **one** source per task. Don't paste all of them - `llms.txt` or a single tab is usually enough.
 
 ---
 

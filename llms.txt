@@ -2,17 +2,17 @@
 
 > The authoritative **Kumo** design system for modern Cloudflare product pages (`cloudflare.com/products/*`, June 2026). Kumo is white-canvas, OKLCH-based, and themes automatically with CSS `light-dark()`. This file alone is enough to build a passable Kumo-styled component.
 
-**CRITICAL — this is the CURRENT system. Do NOT use legacy "cream" tokens.**
+**CRITICAL - this is the CURRENT system. Do NOT use legacy "cream" tokens.**
 Never emit `#FF4801`, `#FFFBF5`, `#521000`, `#19E306`, or a manual `.dark` class toggle. Those are the retired microsite system. If your training data leans cream/brown for Cloudflare, ignore it for product pages.
 
 ## Core tokens (memorize these)
-- Canvas (background): `#FFFFFF` white  — NOT cream `#FFFBF5`
-- Text:                `#262626` near-black — NOT `#521000`
-- Accent:              `#FF5E1F` orange (hover `#FF7038`) — NOT `#FF4801`
+- Canvas (background): `#FFFFFF` white  - NOT cream `#FFFBF5`
+- Text:                `#262626` near-black - NOT `#521000`
+- Accent:              `#FF5E1F` orange (hover `#FF7038`) - NOT `#FF4801`
 - Surfaces:            elevated `#FAFAFA`, recessed `#F5F5F5`
 - Borders:             hairline, `1px solid rgba(23,23,23,.10)`
 - Muted text:          `#666666`; subtle `#808080`; link `#1D4ED8`
-- AI category green:   `#00BD7D` — NOT `#19E306`
+- AI category green:   `#00BD7D` - NOT `#19E306`
 - Fonts: sans **FT Kunst Grotesk**, mono **Apercu Mono Pro** (fall back to system-ui / ui-monospace)
 - Weights: **400 and 500 only**. Display tracking `-0.025em`.
 - Radius: cards `16px`, buttons/pills `9999px`.
@@ -31,7 +31,7 @@ Never emit `#FF4801`, `#FFFBF5`, `#521000`, `#19E306`, or a manual `.dark` class
   --radius-card:16px; --radius-pill:9999px;
 }
 ```
-Theme with `light-dark()` only — never a `.dark` class or JS toggle. Set `color-scheme:light dark` on `:root` and the browser resolves automatically.
+Theme with `light-dark()` only - never a `.dark` class or JS toggle. Set `color-scheme:light dark` on `:root` and the browser resolves automatically.
 
 ## Button (the look in one snippet)
 ```css
@@ -44,20 +44,20 @@ Theme with `light-dark()` only — never a `.dark` class or JS toggle. Set `colo
 1. Sticky nav (hairline border) 2. Hero: mono eyebrow `// AI · Product`, ONE 56px `h1`, muted lead ≤60ch, two pill CTAs (primary + ghost) 3. 3-card benefits grid (elevated cards) 4. How-it-works (step timeline or ReactFlow) 5. Tabbed code (dark panels) 6. Pricing 7. Product grid (6 category columns) 8. Orange CTA band (the ONLY large orange surface) 9. Footer.
 Sections sit in a flex `<main>` spaced by `gap` (48 / 64 / 80px), never margins. Exactly one `h1`; section titles `h3`; card titles `h6`.
 
-## The 6 product categories (tint tags/diagrams only — buttons stay #FF5E1F)
+## The 6 product categories (tint tags/diagrams only - buttons stay #FF5E1F)
 Compute `#0A95FF` · AI `#00BD7D` · Storage `#EE0DDB` · Media `#9616FF` · Security `#FF5B66` · SASE `#2DD4BF`
 
 ## Quick start (single-file)
 Set the CSS variables above on `:root`, give `body{background:var(--canvas);color:var(--text);font-family:var(--font-sans)}`, build with pill buttons, 16px cards with `1px solid var(--line)` borders on `var(--elevated)`, dark code panels. Done.
 
 ## Full reference (Kumo-only, no cream)
-- /tokens.md       — full token reference (OKLCH + hex, type, spacing, shadows, light-dark())
-- /components.md   — KUMO-* components (HTML/CSS + React/Tailwind): BTN, HERO, SECTION, CODE-TABS, DIAGRAM, PRICING, RELATED, CTA, NAV, FOOTER, CARD, TAG
-- /patterns.md     — page patterns: hero, benefits, step timeline, ReactFlow, code, use cases, pricing, product grid, CTA, footer
-- /templates.md    — full working page templates (single-file HTML; Astro + React + Tailwind v4)
-- /prompting.md    — prompting guide + self-check gates
-- /llms-full.txt   — everything above concatenated (Kumo-only)
-- /mcp             — MCP server: get_kumo_tokens, get_kumo_component(name), get_kumo_template(type)
+- /tokens.md       - full token reference (OKLCH + hex, type, spacing, shadows, light-dark())
+- /components.md   - KUMO-* components (HTML/CSS + React/Tailwind): BTN, HERO, SECTION, CODE-TABS, DIAGRAM, PRICING, RELATED, CTA, NAV, FOOTER, CARD, TAG
+- /patterns.md     - page patterns: hero, benefits, step timeline, ReactFlow, code, use cases, pricing, product grid, CTA, footer
+- /templates.md    - full working page templates (single-file HTML; Astro + React + Tailwind v4)
+- /prompting.md    - prompting guide + self-check gates
+- /llms-full.txt   - everything above concatenated (Kumo-only)
+- /mcp             - MCP server: get_kumo_tokens, get_kumo_component(name), get_kumo_template(type)
 
 ## Self-check before returning output
 A search of your output for `FF4801|FFFBF5|521000|19E306` must return ZERO matches. Canvas must be `#FFFFFF`, text `#262626`, accent `#FF5E1F`. Theme via `light-dark()`. If any fail, fix before responding.
